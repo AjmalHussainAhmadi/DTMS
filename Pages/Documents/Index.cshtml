@@ -1,0 +1,53 @@
+﻿@page 
+@model TestProject.Pages.Documents.IndexModel
+@{
+    ViewData["Title"] = "Documents";    
+}
+
+<h2>Documents List</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Document No</th>
+            <th>Title</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Created On</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Documents != null && Model.Documents.Any())
+        {
+            foreach (var doc in Model.Documents)
+            {
+                <tr>
+                    <td>@doc.DocumentNo</td>
+                    <td>@doc.Title</td>
+                    <td>@doc.FromOrganization</td>
+                    <td>@doc.ToOrganization</td>
+                    <td>@doc.CreatedOn.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <a asp-page="/Documents/Details" asp-route-id="@doc.Id" class="btn btn-info btn-sm">View</a>
+                        <a asp-page="/Documents/Edit"  asp-route-id="@doc.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-page="/Documents/Delete" asp-route-id="@doc.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No documents found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="/Documents/Create" class="btn btn-primary">+ Create New Document</a>

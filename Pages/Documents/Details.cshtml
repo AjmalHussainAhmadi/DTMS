@@ -1,0 +1,17 @@
+﻿@page
+@model TestProject.Pages.Documents.DetailsModel
+@{
+}
+
+<h2>Document Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Document No</th><td>@Model.Document.DocumentNo</td></tr>
+    <tr><th>Title</th><td>@Model.Document.Title</td></tr>
+    <tr><th>Content</th><td>@Model.Document.Content</td></tr>
+    <tr><th>From</th><td>@Model.Document.FromOrganization</td></tr>
+    <tr><th>To</th><td>@Model.Document.ToOrganization</td></tr>
+    <tr><th>Created On</th><td>@Model.Document.CreatedOn</td></tr>
+</table>
+
+<a asp-page="/Documents/Index" class="btn btn-secondary">Back</a>

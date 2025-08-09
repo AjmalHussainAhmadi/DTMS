@@ -1,0 +1,41 @@
+﻿@page
+@model TestProject.Pages.Documents.createModel
+@{
+}
+<h2>Upload Document</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Document.DocumentNo"></label>
+        <input asp-for="Document.DocumentNo" class="form-control" />
+        <span asp-validation-for="Document.DocumentNo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Document.Title"></label>
+        <input asp-for="Document.Title" class="form-control" />
+        <span asp-validation-for="Document.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Document.Content"></label>
+        <textarea asp-for="Document.Content" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Document.FromOrganization"></label>
+        <input asp-for="Document.FromOrganization" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Document.ToOrganization"></label>
+        <input asp-for="Document.ToOrganization" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="/Documents/Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
